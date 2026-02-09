@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Benita Tambwe"> <!-- REQUIRED METATAG -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bear Ninja Hunter</title>
+
+    <style>
+        /* ===== CLEAN AND ATTRACTIVE STYLE ===== */
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        #gameOutput {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f4f4f4;
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🐻 Bear Ninja Hunter 🥷</h1>
+        <p id="gameOutput">Game results will appear here.</p>
+    </div>
+
+    <script>
+        // ===== BEAR NINJA HUNTER GAME (ALL IN HTML AS REQUIRED) =====
+
+        // Store game options in an array (required)
+        const choices = ["Bear", "Ninja", "Hunter"];
+
+        // Control variable for the game loop
+        let playAgain = true;
+
+        // Main game loop
+        while (playAgain) {
+
+            // 1️⃣ Ask for player's name
+            let playerName = prompt(
+                "Welcome to Bear Ninja Hunter! Please enter your name to get started:"
+            );
+
+            // Validate name
+            if (!playerName) {
+                alert("Invalid Entry. Please press F5 to play again.");
+                break;
+            }
+
+            // Personalized greeting
+            alert("Hi " + playerName + "! Let's Play!!");
+
+            // 2️⃣ Ask for player's choice
+            let playerChoice = prompt(
+                "Who are you? Bear, Ninja, or Hunter?"
+            );
+
+            // Normalize input (Force Case method)
+            if (playerChoice) {
+                playerChoice = playerChoice.trim();
+                playerChoice =
+                    playerChoice.charAt(0).toUpperCase() +
+                    playerChoice.slice(1).toLowerCase();
+            }
+
+            // Validate choice
+            if (!playerChoice || !choices.includes(playerChoice)) {
+                alert("Invalid Entry. Please press F5 to play again.");
+                break;
+            }
+
+            // 3️⃣ Computer randomly selects from the array
+            let randomIndex = Math.floor(Math.random() * choices.length);
+            let computerChoice = choices[randomIndex];
+
+            // 4️⃣ Compare choices and determine winner
+            let result = "";
+
+            if (playerChoice === computerChoice) {
+                result = "It's a tie!";
+            }
+            else if (
+                (playerChoice === "Bear" && computerChoice === "Ninja") ||
+                (playerChoice === "Ninja" && computerChoice === "Hunter") ||
+                (playerChoice === "Hunter" && computerChoice === "Bear")
+            ) {
+                result = "You Win!!";
+            }
+            else {
+                result = "Computer Wins!";
+            }
+
+            // 5️⃣ Display result in an alert (required)
+            alert(
+                playerName + ", you picked: " + playerChoice + "\n" +
+                "The computer picked: " + computerChoice + "\n" +
+                result
+            );
+
+            // 6️⃣ Display result on the HTML page
+            document.getElementById("gameOutput").innerText =
+                playerName + " you chose " + playerChoice + ".\n" +
+                "The computer chose " + computerChoice + ".\n" +
+                result;
+
+            // 7️⃣ Ask to play again (loop control)
+            let again = prompt(
+                playerName + ", would you like to play again? Yes or No?"
+            );
+
+            if (!again || again.trim() !== "Yes") {
+                playAgain = false;
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
